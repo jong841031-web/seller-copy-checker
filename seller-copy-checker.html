@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>셀러 문구 점검기 — 상품명·상세페이지 과장표현/금칙어 체크</title>
+<meta name="description" content="스마트스토어·쿠팡 초보 셀러를 위한 무료 문구 점검 도구. 상품명 글자수, 과장·금칙 표현, 키워드 중복을 브라우저에서 바로 확인하세요. 입력 내용은 서버로 전송되지 않습니다.">
+<style>
+  :root{--bg:#f7f5f2;--card:#fff;--ink:#222;--muted:#6b6b6b;--accent:#e8590c;--ok:#2b8a3e;--warn:#e67700;--bad:#c92a2a;--line:#e6e0d8}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:26px;margin:8px 0 4px} .sub{color:var(--muted);margin:0 0 20px;line-height:1.5}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  label{font-weight:700;display:block;margin-bottom:8px}
+  textarea,input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px;font-family:inherit}
+  textarea{min-height:110px;resize:vertical}
+  .meta{display:flex;gap:16px;color:var(--muted);font-size:13px;margin-top:8px;flex-wrap:wrap}
+  button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;width:100%}
+  button:hover{opacity:.92}
+  .score{font-size:40px;font-weight:800} .grade{font-weight:700}
+  ul{margin:8px 0;padding-left:20px;line-height:1.7}
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+  .hit{background:#fff3e6;border:1px solid #ffd8a8;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:14px}
+  .cta{background:#fff8f0;border:1px dashed var(--accent);border-radius:14px;padding:18px;line-height:1.6}
+  .cta a{color:var(--accent);font-weight:700}
+  footer{color:var(--muted);font-size:13px;line-height:1.6;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>셀러 문구 점검기</h1>
+  <p class="sub">스마트스토어·쿠팡에 상품 올리기 전에, 상품명과 상세페이지 문구의 <b>과장·금칙 표현, 글자수, 키워드 중복</b>을 30초 만에 점검하세요. 입력한 내용은 이 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.</p>
+
+  <div class="card">
+    <label for="title">1. 상품명</label>
+    <input id="title" placeholder="예: 접이식 실리콘 물병 500ml 휴대용 운동 등산 캠핑">
+    <div class="meta"><span id="titleLen">0자</span><span>권장: 핵심 키워드 앞쪽 배치, 중복 단어 없이</span></div>
+  </div>
+
+  <div class="card">
+    <label for="body">2. 상세페이지 문구</label>
+    <textarea id="body" placeholder="상세페이지에 넣을 문구를 그대로 붙여넣으세요."></textarea>
+    <div class="meta"><span id="bodyLen">0자</span></div>
+  </div>
+
+  <button id="run">점검하기</button>
+
+  <div class="card" id="result" style="display:none;margin-top:16px">
+    <div><span class="score" id="score">-</span> <span class="grade" id="grade"></span></div>
+    <div id="issues"></div>
+    <h3>잘된 점</h3><ul id="goods"></ul>
+  </div>
+
+  <div class="cta">
+    <b>점검만으로 부족하다면</b><br>
+    상품명·상세페이지·FAQ 문구를 과장 빼고 검수해서 써드리는 1:1 맞춤 서비스와,
+    혼자 쓰는 셀러 문구 템플릿 팩을 준비하고 있어요. (링크는 출시 후 연결됩니다)
+  </div>
+
+  <footer>
+    이 도구는 일반적인 광고 표현 점검을 돕는 참고용입니다. 건강기능식품·의료·화장품 기능성 등 심의 대상 카테고리는 각 플랫폼과 관련 법규의 심의 기준을 반드시 따로 확인하세요. 점검 결과가 플랫폼 심사 통과를 보장하지 않습니다.
+  </footer>
+</div>
+
+<script>
+// 과장·단정 표현 사전: [표현, 이유, 대체 제안]
+const RISKY = [
+  ["최고","최상급 단정 표현은 근거 없으면 표시광고법 위반 소지","'인기 있는', '많이 찾는' 등 검증 가능한 표현으로"],
+  ["최저가","가격 단정은 시점·조건에 따라 허위가 될 수 있음","'합리적인 가격' 또는 실제 비교 근거 표기"],
+  ["1위","순위 단정은 출처·기간 표기 없으면 문제","출처와 기간을 함께 표기하거나 삭제"],
+  ["100%","절대 보장 표현은 소비자 오인 소지","구체적 수치·조건으로 교체"],
+  ["완벽","완벽 단정은 과장 소지","'꼼꼼하게', '세심하게'로 완화"],
+  ["무조건","무조건 보장 표현은 조건 누락 시 문제","적용 조건을 함께 표기"],
+  ["보장","효과·결과 보장은 근거 필요","보장 범위와 조건을 명시"],
+  ["즉시 효과","효능 단정은 심의 대상 카테고리에서 특히 위험","사용감 중심 표현으로 교체"],
+  ["치료","질병 치료 표현은 의약품이 아니면 금지","삭제"],
+  ["예방","질병 예방 표현은 건강기능식품 등에서 제한","삭제 또는 심의 문구로 교체"],
+  ["부작용 없","안전성 단정은 근거 필요","삭제"],
+  ["국내 유일","유일 단정은 입증 책임이 판매자에게 있음","근거 없으면 삭제"],
+  ["세계 최초","최초 단정은 입증 책임이 판매자에게 있음","근거 없으면 삭제"],
+  ["공짜","무료 조건이 숨겨져 있으면 오인 소지","무료 조건을 함께 표기"],
+  ["대박","과장·선정 표현으로 신뢰도 하락","구체적 장점으로 교체"],
+  ["품절 임박","사실이 아닌 긴급성 조장은 기만 소지","실제 재고 상황일 때만 사용"],
+];
+const $=id=>document.getElementById(id);
+function len(el,out){$(out).textContent=el.value.length+"자";}
+$("title").addEventListener("input",e=>len(e.target,"titleLen"));
+$("body").addEventListener("input",e=>len(e.target,"bodyLen"));
+
+$("run").addEventListener("click",()=>{
+  const title=$("title").value.trim(), body=$("body").value.trim();
+  const all=title+"\n"+body;
+  let score=100; const issues=[], goods=[];
+  if(!title&&!body){alert("상품명이나 문구를 먼저 입력해 주세요.");return;}
+
+  // 1) 위험 표현
+  let hits=0;
+  for(const [word,why,fix] of RISKY){
+    if(all.includes(word)){hits++;score-=8;
+      issues.push(`<div class="hit"><b class="bad">"${word}"</b> — ${why}<br>→ ${fix}</div>`);}
+  }
+  if(hits===0) goods.push("과장·단정 표현이 발견되지 않았어요.");
+
+  // 2) 상품명 길이
+  if(title){
+    if(title.length<10){score-=10;issues.push(`<div class="hit"><b class="warn">상품명이 짧아요 (${title.length}자)</b> — 검색 키워드가 부족할 수 있어요. 용도·소재·규격을 넣어보세요.</div>`);}
+    else if(title.length>100){score-=10;issues.push(`<div class="hit"><b class="warn">상품명이 길어요 (${title.length}자)</b> — 핵심 키워드가 뒤로 밀리고 가독성이 떨어져요.</div>`);}
+    else goods.push(`상품명 길이(${title.length}자)가 적당해요.`);
+    // 3) 키워드 중복
+    const words=title.split(/\s+/).filter(w=>w.length>1);
+    const dup=[...new Set(words.filter((w,i)=>words.indexOf(w)!==i))];
+    if(dup.length){score-=6*dup.length;issues.push(`<div class="hit"><b class="warn">상품명 중복 단어: ${dup.join(", ")}</b> — 중복은 검색 노출에 도움이 안 되고 스팸으로 보일 수 있어요.</div>`);}
+    else if(words.length>2) goods.push("상품명에 중복 단어가 없어요.");
+    // 특수문자 과다
+    const special=(title.match(/[!★☆♥♡#@※]/g)||[]).length;
+    if(special>=3){score-=8;issues.push(`<div class="hit"><b class="warn">특수문자가 많아요 (${special}개)</b> — 플랫폼에 따라 상품명 등록이 제한될 수 있어요.</div>`);}
+  }
+  // 4) 본문 구조
+  if(body){
+    if(body.length<200){score-=10;issues.push(`<div class="hit"><b class="warn">상세 문구가 짧아요 (${body.length}자)</b> — 장점·사용법·주의사항·배송 안내를 채워보세요.</div>`);}
+    else goods.push(`상세 문구 분량(${body.length}자)이 충분해요.`);
+    if(!/(배송|교환|반품|환불)/.test(body)){score-=6;issues.push(`<div class="hit"><b class="warn">배송·교환 안내가 없어요</b> — 구매 전 문의와 분쟁을 줄여주는 필수 항목이에요.</div>`);}
+    else goods.push("배송·교환 안내가 포함돼 있어요.");
+    if(!/(주의|사용법|방법|구성)/.test(body)){score-=4;issues.push(`<div class="hit"><b class="warn">사용법·주의사항이 없어요</b> — 반품 사유를 미리 줄일 수 있어요.</div>`);}
+  }
+  score=Math.max(0,score);
+  $("score").textContent=score+"점";
+  $("grade").textContent=score>=85?"올려도 좋아요":score>=65?"조금만 다듬으면 돼요":"손볼 곳이 있어요";
+  $("grade").className="grade "+(score>=85?"ok":score>=65?"warn":"bad");
+  $("issues").innerHTML=issues.length?("<h3>점검 결과</h3>"+issues.join("")):"<p class='ok'>지적할 항목이 없어요.</p>";
+  $("goods").innerHTML=goods.map(g=>`<li class="ok">${g}</li>`).join("")||"<li>아직 없어요. 문구를 채워보세요.</li>";
+  $("result").style.display="block";
+  $("result").scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body>
+</html>
