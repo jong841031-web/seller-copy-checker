@@ -22,6 +22,15 @@
   .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
   .hit{background:#fff3e6;border:1px solid #ffd8a8;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:14px}
   .cta{background:#fff8f0;border:1px dashed var(--accent);border-radius:14px;padding:18px;line-height:1.6}
+  .result-cta{background:#fff8f0;border:1px solid #ffd8a8;border-radius:12px;padding:14px 16px;margin-top:14px;line-height:1.55}
+  .result-cta .rc-k{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:#fff3e6;border-radius:999px;padding:2px 9px;margin-bottom:6px}
+  .result-cta .rc-t{display:block;font-size:15px;margin-bottom:4px}
+  .result-cta p{margin:0 0 8px;font-size:13px;color:#555}
+  .result-cta a.rc-a{display:block;background:#fff;border:1px solid #ffd8a8;border-radius:10px;padding:9px 11px;margin-top:6px;color:var(--ink);font-size:13px;line-height:1.45}
+  .result-cta a.rc-a:hover{text-decoration:none;border-color:var(--accent);box-shadow:0 4px 12px rgba(232,89,12,.10)}
+  .result-cta a.rc-a em{font-style:normal;font-weight:800;color:var(--accent);margin-right:5px}
+  .result-cta a.rc-a span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+  .cta a{display:inline-block;margin:2px 0}
   .cta a{color:var(--accent);font-weight:700}
   footer{color:var(--muted);font-size:13px;line-height:1.6;margin-top:24px}
 </style>
@@ -49,17 +58,31 @@
     <div><span class="score" id="score">-</span> <span class="grade" id="grade"></span></div>
     <div id="issues"></div>
     <h3>잘된 점</h3><ul id="goods"></ul>
+    <div class="result-cta">
+      <span class="rc-k">점검 다음에 할 일</span>
+      <b class="rc-t">표현은 고쳤는데, 남는 돈은 확인했나요?</b>
+      <p>문구를 다듬었다면 이제 가격입니다. 판매가에서 수수료·부가세·배송비를 빼고 실제로 남는 돈을 확인해 보세요.</p>
+      <a class="rc-a" href="./seller-margin-calc/"><em>무료</em>10초 스마트스토어·쿠팡 마진율 &amp; 손익분기 계산기<span>설치·로그인 없이 브라우저에서 바로 계산</span></a>
+      <a class="rc-a" href="https://ctee.kr/item/store/128434" target="_blank" rel="noopener"><em>0원</em>2026 초보 셀러 마진 누수·금지어 1장 셀프 체크리스트 (PDF)<span>크티에서 무료로 받기</span></a>
+      <a class="rc-a" href="https://litt.ly/justme" target="_blank" rel="noopener"><em>유료</em>2026 셀러 마진·매출·부가세 자동 계산 엑셀<span>12,900원부터 · 매출·경비·부가세 1년치 자동 집계</span></a>
+      <a class="rc-a" href="https://litt.ly/justme" target="_blank" rel="noopener"><em>유료</em>셀러 악성리뷰·클레임·페널티 대응 키트<span>4,900원부터 · 응대문 120선 · 소명서 서식 5종</span></a>
+    </div>
   </div>
 
   <div class="cta">
     <b>점검만으로 부족하다면</b><br>
     상품명·상세페이지·FAQ 문구를 과장 빼고 검수해서 써드리는 1:1 맞춤 서비스와,
     혼자 쓰는 <a href="https://jongster40.gumroad.com/l/hqizzo">셀러 문구 템플릿 팩</a>을 만나보세요.
+    <br><br>
+    <a href="https://kmong.com/gig/918533" target="_blank" rel="noopener">크몽 맞춤 검수 서비스 (9,000원부터) →</a><br>
+    <a href="https://ctee.kr/item/store/128434" target="_blank" rel="noopener">무료: 마진 누수·금지어 1장 체크리스트 (0원, 크티) →</a><br>
+    <a href="https://litt.ly/justme" target="_blank" rel="noopener">셀러 마진·매출·부가세 자동 계산 엑셀 (12,900원부터) →</a><br>
+    <a href="https://litt.ly/justme" target="_blank" rel="noopener">악성리뷰·클레임·페널티 대응 키트 (4,900원부터) →</a>
   </div>
 
   <footer>
     이 도구는 일반적인 광고 표현 점검을 돕는 참고용입니다. 건강기능식품·의료·화장품 기능성 등 심의 대상 카테고리는 각 플랫폼과 관련 법규의 심의 기준을 반드시 따로 확인하세요. 점검 결과가 플랫폼 심사 통과를 보장하지 않습니다.
-  <p><a href="https://kmong.com/gig/918533" target="_blank" rel="noopener" style="font-weight:700">크몽 맞춤 검수 서비스(9,000원부터)</a> &nbsp;·&nbsp; <a href="./seller-margin-calc/" style="font-weight:700">무료 마진율·손익분기 계산기 →</a></p></footer>
+  <p><a href="https://kmong.com/gig/918533" target="_blank" rel="noopener" style="font-weight:700">크몽 맞춤 검수 서비스(9,000원부터)</a> &nbsp;·&nbsp; <a href="./seller-margin-calc/" style="font-weight:700">무료 마진율·손익분기 계산기 →</a> &nbsp;·&nbsp; <a href="https://ctee.kr/item/store/128434" target="_blank" rel="noopener">무료 마진 누수·금지어 체크리스트(0원)</a> &nbsp;·&nbsp; <a href="https://ctee.kr/place/justme" target="_blank" rel="noopener">크티 JustMe 상점</a> &nbsp;·&nbsp; <a href="https://litt.ly/justme" target="_blank" rel="noopener">리틀리 JustMe 상점 →</a></p></footer>
 </div>
 
 <script>
