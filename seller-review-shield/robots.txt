@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jong841031-web.github.io/seller-copy-checker/seller-review-shield/sitemap.xml

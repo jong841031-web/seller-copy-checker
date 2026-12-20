@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리뷰 3초 방어 답글 &amp; 신고 진단기 — 스마트스토어·쿠팡 악성리뷰 신고 가능성 진단 | JustMe</title>
+<meta name="description" content="스마트스토어·쿠팡 리뷰가 신고 가능한 유형인지 3초 만에 진단하고, 다른 손님의 이탈을 막는 방어 답글 2안(공감·완충형 / 사실 정정·단호형)을 복사해 바로 쓰세요. 플랫폼 공식 안내 기준 · 무료 · 입력 내용 서버 전송 없음.">
+<meta name="keywords" content="스마트스토어 리뷰 신고, 쿠팡 리뷰 신고, 악성리뷰 대응, 리뷰 답글, 악성리뷰 삭제, 리뷰신고 기준, 셀러 리뷰 대응, 스마트스토어 악성리뷰">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#17233D">
+<link rel="canonical" href="https://jong841031-web.github.io/seller-copy-checker/seller-review-shield/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jong841031-web.github.io/seller-copy-checker/seller-review-shield/">
+<meta property="og:title" content="리뷰 3초 방어 답글 &amp; 신고 진단기 | JustMe">
+<meta property="og:description" content="악성 리뷰, 신고가 될까? 플랫폼과 리뷰 유형만 고르면 공식 기준 신고 가능성·신고 경로·방어 답글 2안이 바로 나옵니다. 무료 · 입력 내용 서버 전송 없음.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="리뷰 3초 방어 답글 &amp; 신고 진단기 | JustMe">
+<meta name="twitter:description" content="악성 리뷰 신고 가능성 진단 + 다른 손님을 지키는 방어 답글 2안. 무료 셀러 도구.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317233D'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23fff' text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#17233d; --ink2:#2a3b5f; --muted:#6b7280; --muted2:#8a94a6;
+    --blue:#2e5bff; --blue-d:#1c44d8; --blue-l:#eef3ff; --line:#e1e6ef; --line2:#cfd6e4;
+    --green:#0f9d6a; --green-l:#e8f6ef; --amber:#b47500; --amber-l:#fff6e5; --red:#c0392b; --red-l:#fdeeec;
+    --radius:18px; --shadow:0 10px 30px rgba(23,35,61,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:940px;margin:0 auto}
+  /* ── header ── */
+  header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .top-inner{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0;color:var(--ink)}
+  .brand:hover{text-decoration:none}
+  .brand-logo{background:var(--ink);color:#fff;font-weight:900;letter-spacing:.5px;font-size:15px;padding:6px 10px;border-radius:9px}
+  .brand-sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill-free{font-size:12px;font-weight:700;color:var(--green);background:var(--green-l);border:1px solid #bfe3d2;border-radius:999px;padding:5px 11px;white-space:nowrap}
+  /* ── hero ── */
+  .hero{padding:32px 0 18px}
+  .hero .eyebrow{display:inline-block;font-size:12px;font-weight:800;color:var(--blue);background:var(--blue-l);border:1px solid #d5e0ff;border-radius:999px;padding:4px 11px;margin-bottom:12px}
+  .hero h1{margin:0 0 12px;font-size:clamp(27px,4.6vw,42px);line-height:1.22;letter-spacing:-.8px;font-weight:900}
+  .hero h1 .accent{color:var(--blue)}
+  .hero p{margin:0;color:#4b5563;font-size:15.5px;max-width:760px}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:12.5px;font-weight:600;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  /* ── cards & steps ── */
+  main{padding-bottom:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(23,35,61,.03)}
+  .step{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:15px;font-weight:800}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--blue-l);color:var(--blue);font-size:12px;font-weight:800;flex:0 0 auto}
+  .step small{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:2px}
+  .hint{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  /* segmented platform */
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#eef1f7;border-radius:13px;padding:5px}
+  .seg button{border:0;background:transparent;border-radius:9px;padding:12px 8px;font-size:14.5px;font-weight:800;font-family:inherit;color:var(--ink2);cursor:pointer;transition:background .15s, color .15s, box-shadow .15s}
+  .seg button:hover{color:var(--blue)}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(23,35,61,.10)}
+  .seg button:focus-visible, .opt:focus-visible, .primary:focus-visible, .copy:focus-visible{outline:3px solid rgba(46,91,255,.35);outline-offset:2px}
+  /* review type options */
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;background:#fbfcfe;border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-family:inherit;cursor:pointer;color:var(--ink);transition:border-color .15s, box-shadow .15s, background .15s}
+  .opt:hover{border-color:#b9c8f5;background:#fff}
+  .opt .ot{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:800}
+  .opt .ot .dot{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--line2);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:#fff}
+  .opt .od{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .opt[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-l);box-shadow:0 4px 14px rgba(46,91,255,.12)}
+  .opt[aria-pressed="true"] .ot .dot{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px #fff}
+  /* optional input */
+  .field input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;font-size:15px;font-family:inherit;color:var(--ink);background:#fbfcfe;transition:border-color .15s, box-shadow .15s}
+  .field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,91,255,.14);background:#fff}
+  .field input::placeholder{color:var(--muted2)}
+  /* run button */
+  .run-row{display:flex;flex-direction:column;gap:8px;margin:4px 0 22px}
+  .primary{width:100%;border:0;border-radius:14px;background:var(--blue);color:#fff;font-family:inherit;font-size:17px;font-weight:900;letter-spacing:-.2px;padding:16px 20px;cursor:pointer;box-shadow:0 8px 20px rgba(46,91,255,.25);transition:background .15s, transform .05s}
+  .primary:hover{background:var(--blue-d)}
+  .primary:active{transform:translateY(1px)}
+  .err{color:var(--red);font-size:13px;font-weight:700;display:none}
+  .err.show{display:block}
+  /* ── results ── */
+  #result{scroll-margin-top:76px}
+  .res-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+  .res-label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.2px}
+  .res-case{font-size:13px;font-weight:800;color:var(--ink2);background:#eef1f7;border-radius:999px;padding:4px 11px}
+  .level-badge{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:900;border-radius:999px;padding:7px 14px;border:1px solid transparent}
+  .level-badge .lb-k{font-size:11.5px;font-weight:800;opacity:.85}
+  .level-high{color:var(--red);background:var(--red-l);border-color:#f3c9c3}
+  .level-mid{color:var(--amber);background:var(--amber-l);border-color:#f2d9a8}
+  .level-low{color:var(--ink2);background:#eef1f7;border-color:var(--line2)}
+  .meter{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 0 14px}
+  .meter i{display:block;height:8px;border-radius:99px;background:#e6ebf3}
+  .meter.lv-high i:nth-child(-n+3){background:var(--red)}
+  .meter.lv-mid i:nth-child(-n+2){background:var(--amber)}
+  .meter.lv-low i:nth-child(-n+1){background:#8391ab}
+  .diag-summary{margin:0 0 16px;font-size:15px;font-weight:700;line-height:1.65;color:var(--ink)}
+  .res-h{display:flex;align-items:center;gap:7px;margin:18px 0 8px;font-size:14px;font-weight:900;color:var(--ink)}
+  .res-h .bar{display:inline-block;width:4px;height:15px;border-radius:2px;background:var(--blue)}
+  .res-list{margin:0;padding-left:19px;line-height:1.7;font-size:13.8px;color:#374151}
+  .res-list li{margin-bottom:5px}
+  .res-list li::marker{color:var(--blue);font-weight:800}
+  .res-list.ol li::marker{color:var(--muted)}
+  .extra-tip{background:#f2fbf7;border:1px solid #bfe3d2;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13px;line-height:1.65;color:#1f4d3a}
+  .extra-tip b{display:block;margin-bottom:3px;font-size:12.5px;color:var(--green)}
+  .diag-note{margin:14px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;background:#f8faff;border:1px dashed var(--line2);border-radius:10px;padding:10px 12px}
+  /* ── replies ── */
+  .reply-notice{border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.65;margin-bottom:14px}
+  .reply-notice.ok{background:var(--green-l);border:1px solid #bfe3d2;color:#1f4d3a}
+  .reply-notice.warn{background:var(--amber-l);border:1px solid #f2d9a8;color:#6b4a00}
+  .reply{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:#fbfcfe}
+  .reply-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .reply-tag{font-size:11.5px;font-weight:900;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .tone-a{color:#1c5b9c;background:#e8f2ff;border:1px solid #c5dcf8}
+  .tone-b{color:#7a3e00;background:#fff1e3;border:1px solid #f3d1b3}
+  .reply-head b{font-size:13.5px;font-weight:800;color:var(--ink)}
+  .reply-text{white-space:pre-line;background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 15px;font-size:14px;line-height:1.75;color:#1f2937}
+  .reply-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+  .reply-foot .fb{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .copy{flex:0 0 auto;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-family:inherit;font-size:13.5px;font-weight:800;border-radius:10px;padding:9px 14px;cursor:pointer;transition:background .15s, color .15s}
+  .copy:hover{background:var(--blue-l)}
+  .copy.done{background:var(--green);border-color:var(--green);color:#fff}
+  .reply-tip{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65}
+  /* ── cta ── */
+  .cta{background:linear-gradient(160deg,#eef3ff 0%,#f7f9ff 100%);border:1px solid #cfdcff;border-radius:var(--radius);padding:22px;margin:26px 0 0}
+  .cta h3{margin:0 0 4px;font-size:17px;font-weight:900}
+  .cta > p{margin:0 0 12px;font-size:13.5px;color:#4b5563}
+  .cta-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cta-a{display:block;background:#fff;border:1px solid #c9d6f7;border-radius:12px;padding:13px 14px;color:var(--ink);transition:box-shadow .15s, border-color .15s}
+  .cta-a:hover{text-decoration:none;border-color:var(--blue);box-shadow:0 6px 18px rgba(46,91,255,.12)}
+  .cta-a .t{font-size:14px;font-weight:800;color:var(--blue);display:flex;align-items:center;gap:5px}
+  .cta-a .d{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .cta-a.free{border-color:#bfe3d2;background:#f6fdf9}
+  .cta-a.free .t{color:var(--green)}
+  .cta-a.kit{border-color:#f2d9a8;background:#fffbf3}
+  .cta-a.kit .t{color:#b47500}
+  .cta-more{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .cta-more a{font-weight:700}
+  /* ── footer ── */
+  footer.site{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 60px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  footer.site b{color:var(--ink2)}
+  footer.site .fl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}
+  footer.site details{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  footer.site summary{cursor:pointer;font-weight:800;color:var(--ink2);font-size:12.5px}
+  footer.site details ul{margin:8px 0 2px;padding-left:18px}
+  footer.site details li{margin-bottom:3px}
+  /* ── responsive ── */
+  @media (max-width:720px){
+    .opts{grid-template-columns:1fr}
+    .cta-links{grid-template-columns:1fr}
+    .seg button{font-size:13px;padding:11px 4px}
+    .reply-foot{flex-direction:column;align-items:stretch}
+    .copy{width:100%;padding:11px 14px}
+    .card{padding:16px;border-radius:16px}
+    .cta{padding:18px}
+    .hero{padding:24px 0 14px}
+    .brand-sub{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./" aria-label="JustMe 무료 셀러 도구">
+      <span class="brand-logo">JM</span>
+      <span class="brand-sub">JustMe 무료 셀러 리뷰 방어 도구</span>
+    </a>
+    <span class="pill-free">무료 · 설치·로그인 없음</span>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="narrow">
+  <section class="hero">
+    <span class="eyebrow">리뷰 대응 · 3초 진단 · 입력 내용 서버 전송 없음</span>
+    <h1>리뷰 <span class="accent">3초 방어</span> 답글 &amp; 신고 진단기</h1>
+    <p>악성 리뷰 앞에서 “신고가 될까?”, “뭐라고 답해야 하지?”가 막막할 때. <b>플랫폼</b>과 <b>리뷰 유형</b>만 고르면 ① 공식 안내 기준에 따른 <b>신고 가능성·공식 신고 경로·증빙 팁</b> ② 다른 손님의 이탈을 막는 <b>방어 답글 2안</b>이 바로 나옵니다. 답글은 1클릭 복사로 바로 쓸 수 있습니다.</p>
+    <div class="chips">
+      <span class="chip">스마트스토어 공식 도움말 기준</span>
+      <span class="chip">쿠팡 판매자 도움말 기준</span>
+      <span class="chip">공식 안내 확인일 2026-12-20</span>
+      <span class="chip">과장·허위 법률 조언 없음</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s1">
+    <h2 class="step" id="s1"><span class="num">1</span>플랫폼 선택</h2>
+    <div class="seg" role="group" aria-label="플랫폼 선택">
+      <button type="button" data-platform="smartstore" aria-pressed="true">스마트스토어</button>
+      <button type="button" data-platform="coupang" aria-pressed="false">쿠팡</button>
+      <button type="button" data-platform="etc" aria-pressed="false">기타 오픈마켓</button>
+    </div>
+    <p class="hint">플랫폼마다 공식 신고 항목, 신고 화면, 판매자 답글 기능이 다릅니다. (기타 오픈마켓 = 11번가·G마켓·옥션·카카오톡스토어 등)</p>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <h2 class="step" id="s2"><span class="num">2</span>리뷰 유형 선택 <small>가장 가까운 하나를 고르세요</small></h2>
+    <div class="opts" role="group" aria-label="리뷰 유형 선택">
+      <button type="button" class="opt" data-type="false" aria-pressed="false">
+        <span class="ot"><span class="dot"></span>허위사실 유포</span>
+        <span class="od">사실과 다른 내용을 단정 (예: “독성 성분 들어 있음”)</span>
+      </button>
+      <button type="button" class="opt" data-type="abuse" aria-pressed="false">
+        <span class="ot"><span class="dot"></span>욕설·인격모독</span>
+        <span class="od">욕설·비방·인신공격 (예: “사기꾼”, “사람 취급 못 해”)</span>
+      </button>
+      <button type="button" class="opt" data-type="delivery" aria-pressed="false">
+        <span class="ot"><span class="dot"></span>배송·택배사 과실 전가</span>
+        <span class="od">배송 지연·파손 불만이 상품 리뷰에 (예: “택배 엉망인데 판매자가 책임 회피”)</span>
+      </button>
+      <button type="button" class="opt" data-type="rigging" aria-pressed="false">
+        <span class="ot"><span class="dot"></span>경쟁사 의심·어뷰징</span>
+        <span class="od">같은 문구 반복, 실제 구매·사용 경험 의심</span>
+      </button>
+      <button type="button" class="opt" data-type="simple" aria-pressed="false">
+        <span class="ot"><span class="dot"></span>단순 불만·별점 테러</span>
+        <span class="od">주관적 불만, 별점만 낮음 (예: “생각보다 별로예요”)</span>
+      </button>
+      <button type="button" class="opt" data-type="refund" aria-pressed="false">
+        <span class="ot"><span class="dot"></span>환불 협박성 리뷰</span>
+        <span class="od">환불을 조건으로 협박·요구 (예: “환불 안 되면 최악 후기”)</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s3">
+    <h2 class="step" id="s3"><span class="num">3</span>업종·상황 메모 <small>선택 — 비워 두어도 됩니다</small></h2>
+    <div class="field">
+      <input id="situation" type="text" maxlength="60" autocomplete="off" placeholder="예: 배송 지연 / 옵션 혼동 / 홈카페 텀블러 판매 / 환불 규정 안내 후 같은 요구 반복">
+    </div>
+    <p class="hint">한두 단어만 적으면 답글 문구에 한 줄로 자연스럽게 반영됩니다. 입력한 내용은 이 브라우저 안에서만 쓰이고 서버로 전송되지 않습니다.</p>
+  </section>
+
+  <div class="run-row">
+    <button type="button" class="primary" id="run">3초 진단하기 →</button>
+    <span class="err" id="err" role="alert">리뷰 유형을 먼저 하나 골라주세요.</span>
+  </div>
+
+  <!-- ══════════ RESULT ══════════ -->
+  <div id="result" hidden>
+    <!-- Output 1: 신고 가능성 진단 -->
+    <section class="card" id="diag" aria-live="polite">
+      <div class="res-top">
+        <span class="res-label">신고 가능성 진단</span>
+        <span class="res-case" id="resCase">스마트스토어 · 욕설·인격모독</span>
+        <span class="level-badge level-mid" id="levelBadge"><span class="lb-k">신고 가능성</span><span id="levelText">보통</span></span>
+      </div>
+      <div class="meter lv-mid" id="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="diag-summary" id="diagSummary"></p>
+      <h3 class="res-h"><span class="bar"></span>왜 이렇게 나왔나</h3>
+      <ul class="res-list" id="reasons"></ul>
+      <div class="extra-tip" id="extraBox" hidden><b>상황 메모에서 찾은 추가 신고 사유 · 증빙 포인트</b><ul class="res-list" id="extraList" style="margin:0"></ul></div>
+      <h3 class="res-h"><span class="bar"></span>공식 신고 경로</h3>
+      <ol class="res-list ol" id="route"></ol>
+      <h3 class="res-h"><span class="bar"></span>증빙 팁</h3>
+      <ul class="res-list" id="evidence"></ul>
+      <p class="diag-note" id="diagNote"></p>
+    </section>
+
+    <!-- Output 2: 방어 답글 2안 -->
+    <section class="card" id="replies" aria-live="polite">
+      <h2 class="step" style="margin-bottom:10px"><span class="num">답</span>다른 손님을 지키는 방어 답글 2안</h2>
+      <div class="reply-notice ok" id="replyNotice"></div>
+
+      <div class="reply">
+        <div class="reply-head">
+          <span class="reply-tag tone-a">공감·완충형</span>
+          <b>불편에 먼저 공감하고 해결 창구를 안내</b>
+        </div>
+        <div class="reply-text" id="replyA"></div>
+        <div class="reply-foot">
+          <span class="fb">불편을 겪은 손님에게 부드럽게 답하면서, 읽는 다른 손님에게는 “판매자가 해결해 주는 곳”이라는 인상을 남깁니다.</span>
+          <button type="button" class="copy" data-target="replyA">복사</button>
+        </div>
+      </div>
+
+      <div class="reply">
+        <div class="reply-head">
+          <span class="reply-tag tone-b">사실 정정·단호형</span>
+          <b>감정 없이 사실만 바로잡고 선을 긋기</b>
+        </div>
+        <div class="reply-text" id="replyB"></div>
+        <div class="reply-foot">
+          <span class="fb">얼굴 붉히지 않고 사실과 원칙만 짚습니다. [ ] 안은 실제 주문·상품 사실로 바꿔 넣으세요.</span>
+          <button type="button" class="copy" data-target="replyB">복사</button>
+        </div>
+      </div>
+
+      <p class="reply-tip">※ 답글은 작성자 한 명을 설득하기보다, 그 리뷰를 읽는 다음 손님에게 우리 대응을 보여주는 자리입니다. 작성자 신상·추측·법적 단정은 넣지 않았습니다. 등록 전에는 실제 주문 기록·배송 이력과 문구가 맞는지 확인하세요. 스마트스토어 답글은 등록 후 수정·삭제가 가능하지만, 신고를 당하면 수정·삭제가 제한되고 블라인드된 리뷰에는 답글을 달 수 없습니다.</p>
+    </section>
+  </div>
+
+  <!-- ══════════ CTA ══════════ -->
+  <section class="cta" aria-label="JustMe 소개">
+    <h3>리뷰 대응, 더 깊이 준비하고 싶다면 — JustMe</h3>
+    <p>1인 온라인 셀러가 꼭 필요한 문서·엑셀·문구를 직접 만들어 파는 JustMe입니다. 이 진단기는 무료로 공개해 둡니다.</p>
+    <div class="cta-links">
+      <a class="cta-a free" href="https://ctee.kr/item/store/128434" target="_blank" rel="noopener">
+        <div class="t">0원 · 2026 초보 셀러 마진 누수·금지어 1장 셀프 체크리스트 (PDF) →</div>
+        <div class="d">스마트스토어·쿠팡에 올리기 전 5분 점검. 크티에서 무료로 받아 가세요.</div>
+      </a>
+      <a class="cta-a kit" href="https://litt.ly/justme/sale/mV4f9lr" target="_blank" rel="noopener">
+        <div class="t">셀러 악성리뷰·클레임·페널티 대응 키트 · 4,900원부터 →</div>
+        <div class="d">응대문 120선 · 문장조립기 · 페널티 점수 계산기 · 소명서 서식 5종. 리틀리에서 바로 구매.</div>
+      </a>
+      <a class="cta-a" href="https://litt.ly/justme" target="_blank" rel="noopener">
+        <div class="t">리틀리 JustMe 상점 전체 보기 →</div>
+        <div class="d">마진·부가세 자동 계산 엑셀, 실손·의료비 관리 엑셀까지. 무료 체크리스트와 악성리뷰 키트가 모인 곳.</div>
+      </a>
+      <a class="cta-a" href="https://ctee.kr/place/justme" target="_blank" rel="noopener">
+        <div class="t">크티 JustMe 상점 보기 →</div>
+        <div class="d">같은 상품을 크티에서도 판매합니다. 0원 체크리스트부터 시작해 보세요.</div>
+      </a>
+    </div>
+    <p class="cta-more">무료 셀러 도구 더 보기 : <a href="https://jong841031-web.github.io/seller-copy-checker/">셀러 문구 점검기 (상품명·과장 표현·금칙어)</a> &nbsp;·&nbsp; <a href="https://jong841031-web.github.io/seller-copy-checker/seller-margin-calc/">10초 마진율·손익분기 계산기</a></p>
+  </section>
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fl">
+      <b>JustMe 무료 셀러 리뷰 방어 도구</b>
+      <a href="https://kmong.com/@JustMe" target="_blank" rel="noopener">크몽 프로필</a>
+      <a href="https://kmong.com/gig/918533" target="_blank" rel="noopener">상품문구 검수 서비스</a>
+      <a href="https://ctee.kr/item/store/128434" target="_blank" rel="noopener">무료: 마진 누수·금지어 체크리스트 (0원)</a>
+      <a href="https://ctee.kr/place/justme" target="_blank" rel="noopener">크티 JustMe 상점</a>
+      <a href="https://litt.ly/justme" target="_blank" rel="noopener">리틀리 JustMe 상점</a>
+      <a href="https://jong841031-web.github.io/seller-copy-checker/">문구 점검기</a>
+      <a href="https://jong841031-web.github.io/seller-copy-checker/seller-margin-calc/">마진 계산기</a>
+    </div>
+    <p>※ 이 도구는 참고용이며 법률 자문이 아닙니다. 리뷰 신고 기준·메뉴 이름·처리 기간·답글 기능은 플랫폼 정책 변경에 따라 달라질 수 있으니, 신고·답글 전에 각 플랫폼 판매자센터의 공식 안내를 확인하세요. 신고 결과(비노출 여부)는 플랫폼 검수에 따라 달라지며 보장되지 않습니다. 본 도구는 네이버·쿠팡 등 어떠한 플랫폼과도 제휴 관계가 없는 독립 도구입니다.</p>
+    <p>입력한 내용은 서버로 전송되지 않고 내 브라우저 안에서만 처리됩니다. © JustMe</p>
+    <details>
+      <summary>공식 안내 출처 (확인일 2026-12-20)</summary>
+      <ul>
+        <li><a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3423" target="_blank" rel="noopener">스마트스토어 고객센터 — 허위/비방/악성 리뷰가 있는 경우 신고는 어떻게 하나요?</a> (신고 가능·어려운 리뷰, 3영업일 이내 검수, 신고여부, 권리보호센터 안내)</li>
+        <li><a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=3419" target="_blank" rel="noopener">스마트스토어 고객센터 — 구매자가 작성한 리뷰를 삭제 혹은 비노출할 수 있나요?</a> (판매자 임의 삭제 불가, 신고 절차, 포인트 회수)</li>
+        <li><a href="https://help.sell.smartstore.naver.com/faq/content.help?faqId=16761" target="_blank" rel="noopener">스마트스토어 고객센터 — 리뷰 관련 자주 묻는 질문</a> (자동 블라인드·열람 제한 기준)</li>
+        <li><a href="https://help.naver.com/service/30041/contents/22833?lang=ko" target="_blank" rel="noopener">네이버 권리보호센터 — 명예훼손/기타 권리 침해</a> · <a href="https://right.naver.com/" target="_blank" rel="noopener">권리보호센터</a> (게시중단 임시조치 30일, 정보통신망법 제44조의2)</li>
+        <li><a href="https://helpseller.coupangcorp.com/hc/ko/articles/360022873174" target="_blank" rel="noopener">쿠팡 판매자 도움말 — 상품평과 상품문의는 어떻게 지우나요?</a> (판매자 로그인 필요 · 신고 대상·신고 경로·처리 기간)</li>
+        <li><a href="https://helpseller.coupangcorp.com/hc/ko/articles/360023041513" target="_blank" rel="noopener">쿠팡 판매자 도움말 — 상품평과 상품문의 노출 기준이 무엇인가요?</a> (판매자 로그인 필요 · 판매자 리뷰 분리 안내)</li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  // ── 상태 ──
+  var state = { platform: "smartstore", type: "" };
+
+  // ── 플랫폼 공통 안내 ──
+  var PLATFORM = {
+    smartstore: {
+      name: "스마트스토어",
+      replyTone: "ok",
+      replyNotice: "<b>스마트스토어는 리뷰에 판매자 답글을 달 수 있습니다.</b> 스마트스토어센터 [문의/리뷰관리 &gt; 리뷰 관리 &gt; 리뷰관리]에서 해당 리뷰에 답글을 등록하세요. 답글은 등록 후 수정·삭제가 가능하지만, 신고된 답글은 수정·삭제가 제한되고 블라인드된 리뷰에는 답글을 달 수 없으니 등록 전 문구를 확인하세요.",
+      route: [
+        "스마트스토어센터 &gt; [문의/리뷰관리 &gt; 리뷰 관리 &gt; 리뷰관리]에서 해당 리뷰의 내용(제목)을 클릭해 상세보기 팝업을 엽니다.",
+        "'리뷰 신고'를 눌러 사유를 선택합니다. 맞는 항목이 없거나 덧붙일 내용이 있으면 '기타'를 선택해 어느 문장이 왜 문제인지 구체적으로 적습니다.",
+        "저장하면 접수됩니다. Npay 관리자 검수가 진행되며, 도움말은 3영업일 이내 검수(지연될 수 있음)로 안내합니다. 리뷰 목록의 '신고여부'(Y: 검수 전 / N: 미신고 또는 검수 완료)와 '전시상태'(블라인드/정상)로 결과를 확인합니다.",
+        "신고로 리뷰가 비노출되면 리뷰 개수에서 빠지고 구매자에게 지급된 리뷰 포인트는 회수됩니다. 첨부 이미지만 문제가 있으면 이미지만 비노출됩니다.",
+        "신고 철회(취소)는 네이버 톡톡상담으로 요청합니다."
+      ],
+      baseEvidence: [
+        "신고 전 리뷰 화면을 작성일·별점·작성자 표시명·전체 문장·첨부 이미지가 함께 보이게 캡처하세요. 작성자가 글을 수정·삭제할 수 있어 원본 보존이 먼저입니다.",
+        "리뷰 목록의 '신고여부'는 엑셀 다운로드에 빠지므로, 신고한 리뷰·신고 일시·사유를 따로 기록해 두세요."
+      ],
+      rightsNote: "판매자(스토어·대표)를 비방하는 내용으로 명예훼손에 해당한다고 판단되면, 리뷰신고와 별도로 네이버 권리보호센터(right.naver.com)에 게시중단(임시조치)을 요청할 수 있습니다. 정보통신망법 제44조의2에 따른 절차로, 임시조치는 30일 이내이며 작성자의 이의신청이 없으면 30일 뒤 삭제됩니다."
+    },
+    coupang: {
+      name: "쿠팡",
+      replyTone: "warn",
+      replyNotice: "<b>쿠팡 상품평에는 판매자 답글(댓글) 기능이 없습니다.</b> (쿠팡 판매자 도움말 안내) 그래서 아래 문구는 ① 상품문의(Q&amp;A) 답변 ② 상품 상세페이지 FAQ·공지 ③ 배송·포장·응대 평가인 '판매자 리뷰' 응대에 활용하세요. 상품평 신고는 고객이 보는 상품 페이지의 해당 상품평 오른쪽 [신고하기]에서 접수합니다.",
+      route: [
+        "쿠팡 판매자센터(WING)의 [문의/리뷰 &gt; 리뷰 목록]은 보기 전용이라 신고 버튼이 없습니다. 목록의 '노출상품ID'를 눌러 고객이 보는 쿠팡 상품 페이지(아이템페이지)로 이동합니다.",
+        "상품평 영역에서 문제 리뷰 오른쪽 [신고하기]를 누르고, '상품평 신고하기' 창에서 사유를 고릅니다. (2026년 11월 화면 기준 사유 6개: 상품 품질과 관련 없는 내용 / 개인 및 판매자의 상업적 홍보 / 개인정보 누출 위험 / 저작권 불법 도용 / 상품 리뷰가 아닌 판매자 리뷰 내용 / 기타)",
+        "'신고하시는 이유를 알려주세요(필수)' 입력칸에 어느 문장이 왜 문제인지 구체적으로 쓰고 [등록하기]를 누릅니다. 사유 선택과 이유 입력이 모두 필수입니다.",
+        "쿠팡 판매자 도움말은 영업일 기준 1~2일 내 운영원칙에 따라 처리되며, 처리 결과는 신고자에게 별도로 안내되지 않는다고 안내합니다.",
+        "내용이 허위라면 [신고하기]와 별도로 반박 근거를 모아 판매자 콜센터 또는 WING 상단 온라인문의로 문의합니다."
+      ],
+      baseEvidence: [
+        "신고 전 상품평 화면을 작성일·별점·옵션·'판매자: …' 표시·전체 문장이 보이게 캡처하세요. 같은 상품을 여러 판매자가 팔면 상품평이 한 페이지에 공유됩니다.",
+        "신고 사유와 '신고하시는 이유' 입력 내용을 따로 저장해 두세요. 처리 결과는 신고자에게 별도로 안내되지 않습니다."
+      ],
+      rightsNote: "판매자 개인·스토어를 향한 비방으로 명예훼손 소지가 있으면 플랫폼 신고와 별개로 법률 전문가 상담을 검토할 수 있습니다. 명예훼손 여부는 법적 판단이며 이 도구는 법률 자문이 아닙니다."
+    },
+    etc: {
+      name: "기타 오픈마켓",
+      replyTone: "warn",
+      replyNotice: "<b>플랫폼마다 리뷰 답글 기능이 다릅니다.</b> 리뷰 답글을 지원하는 곳은 해당 리뷰에, 지원하지 않는 곳은 상품문의 답변·상세페이지 FAQ·공지에 활용하세요. 등록 전 해당 플랫폼 판매자센터의 리뷰 운영 정책을 확인하세요.",
+      route: [
+        "각 플랫폼 판매자센터(셀러오피스)의 리뷰·상품평 관리 메뉴에서 해당 리뷰의 신고·문의 기능을 확인하세요. 플랫폼마다 메뉴 이름과 신고 항목이 다릅니다.",
+        "신고 항목이 맞지 않으면 '기타' 또는 1:1 문의로 어느 문장이 왜 문제인지 구체적으로 적고 증빙을 첨부합니다.",
+        "공통 원칙: 판매자는 리뷰를 직접 삭제할 수 없고, 주관적 불만·배송 컴플레인은 신고가 어려우며, 욕설·비방·허위사실·개인정보 노출·광고·도배는 신고 대상으로 다뤄지는 경우가 많습니다.",
+        "명예훼손·개인정보 등 권리 침해는 플랫폼 신고와 별도로 정보통신망법 제44조의2에 따른 게시중단 요청 절차가 있습니다. 운영사 고객센터에 절차와 필요 서류를 확인하세요."
+      ],
+      baseEvidence: [
+        "신고 전 리뷰 화면(작성일·별점·작성자 표시명·전체 문장·첨부 파일)을 캡처해 원본을 보존하세요.",
+        "신고 접수 일시·사유·첨부 자료 목록을 따로 기록해 두세요."
+      ],
+      rightsNote: "명예훼손·개인정보 등 권리 침해는 운영사 고객센터의 게시중단 요청 절차와 정보통신망법 제44조의2를 확인하세요. 법적 판단은 전문가의 몫입니다."
+    }
+  };
+
+  // ── 리뷰 유형별 진단 데이터 ──
+  // level: high | mid | low
+  var DIAG = {
+    smartstore: {
+      "false": {
+        level: "mid",
+        summary: "허위사실은 스마트스토어 도움말의 '신고 가능한 리뷰' 목록에 이름이 따로 없어, '기타' 사유로 반박 근거를 갖춰 접수하는 유형입니다. 근거가 구체적일수록 검토 여지가 커집니다.",
+        reasons: [
+          "도움말이 '신고 가능한 리뷰'로 안내한 것은 <b>상품과 무관한 사진/이미지 첨부, 욕설·비방·인신공격</b>이고, '허위사실'은 별도 항목으로 안내되지 않아 '기타'에 구체 설명이 필요합니다.",
+          "다만 도움말은 <b>'비정상적이거나 허위로 작성된 리뷰로 의심되는 경우'</b> 사전 통보 없이 삭제·열람 제한할 수 있다고 안내합니다. 반박 자료가 붙으면 검토 여지가 생깁니다.",
+          "실제 구매·사용 경험을 바탕으로 한 주관적 의견에 가깝다면 '허위'로 보기 어려워 가능성이 낮아집니다.",
+          "판매자·스토어를 비방해 명예훼손에 해당한다고 판단되면 리뷰신고와 별도로 권리보호센터 게시중단 요청 대상입니다."
+        ],
+        routeExtra: ["판매자(스토어·대표)를 비방하는 내용으로 명예훼손에 해당한다고 판단되면, 리뷰신고와 별도로 네이버 권리보호센터(right.naver.com)에 게시중단(임시조치)을 요청할 수 있습니다. 정보통신망법 제44조의2에 따른 절차로, 임시조치는 30일 이내이며 작성자의 이의신청이 없으면 30일 뒤 삭제됩니다."],
+        evidenceExtra: [
+          "상품 상세·성분표·인증서·시험 성적서·제조사 안내 등 사실을 뒷받침하는 자료를 모으고, 리뷰 문장별로 '실제 사실은 무엇인지' 대조표를 만드세요.",
+          "주문·결제·배송 기록과 문의 응대 내역을 시간순으로 정리하세요.",
+          "같은 허위 문구가 반복된다면 전체 목록과 기간을 함께 캡처하세요."
+        ]
+      },
+      "abuse": {
+        level: "high",
+        summary: "스마트스토어 도움말이 '신고 가능한 리뷰'로 명시한 욕설·비방·인신공격에 해당할 가능성이 큽니다. 문장이 상품이 아니라 사람을 향하고 있는지가 핵심입니다.",
+        reasons: [
+          "도움말 '신고 가능한 리뷰': <b>상품과 무관한 사진/이미지 첨부, 욕설, 비방, 인신공격</b>.",
+          "판매자·직원을 향한 비방으로 명예훼손 소지가 있으면 권리보호센터 게시중단 요청도 함께 검토할 수 있습니다.",
+          "불편 사실을 서술하면서 표현이 거친 경우, 욕설 부분과 주관적 불만이 섞여 있으면 전체가 아니라 일부만 문제 삼아질 수 있습니다.",
+          "첨부 이미지에만 문제가 있으면 이미지만 비노출될 수 있습니다."
+        ],
+        routeExtra: ["판매자(스토어·대표)를 비방하는 내용으로 명예훼손에 해당한다고 판단되면, 리뷰신고와 별도로 네이버 권리보호센터(right.naver.com)에 게시중단(임시조치)을 요청할 수 있습니다. 임시조치는 30일 이내이며 작성자의 이의신청이 없으면 30일 뒤 삭제됩니다."],
+        evidenceExtra: [
+          "욕설·인신공격 문장이 그대로 보이게 캡처하고, 스토어·대표·직원을 특정해 비방하는지 확인하세요.",
+          "도배·반복 게시라면 같은 문구의 게시 시각과 빈도를 목록으로 정리하세요.",
+          "작성자에게 직접 연락해 리뷰를 내려 달라고 요구하는 방식은 분쟁·개인정보 문제로 번질 수 있어 피하세요."
+        ]
+      },
+      "delivery": {
+        level: "low",
+        summary: "배송·서비스 불만은 스마트스토어 도움말이 '신고 어려운 리뷰'로 직접 안내하는 유형입니다. 리뷰를 내리기보다 답글·CS 대응으로 풀어야 하는 경우입니다.",
+        reasons: [
+          "도움말 '신고 어려운 리뷰': <b>주관적 불만 표현, 배송·서비스 등 컴플레인, 별점만 낮고 내용은 긍정인 경우</b>.",
+          "리뷰가 상품과 무관한 욕설·비방·도배를 함께 담고 있다면 그 부분만 별도로 신고 사유가 될 수 있습니다.",
+          "실제 배송 지연·파손은 리뷰 삭제보다 송장 이력 확인, 고객 안내, 답글로 다루는 것이 정석입니다."
+        ],
+        routeExtra: [],
+        evidenceExtra: [
+          "주문번호·송장·출고/집하/배달완료 시각이 보이는 배송 이력을 캡처하세요.",
+          "택배사 지연 공지·사고 접수 번호·문의 응대 기록을 시간순으로 정리하세요.",
+          "이 자료는 신고용이라기보다 답글·CS 소명·플랫폼 문의에 쓰는 근거입니다."
+        ]
+      },
+      "rigging": {
+        level: "mid",
+        summary: "단건 리뷰만으로는 판단이 어려워, 반복 패턴·주문 이력 같은 정황 자료를 묶어 '기타'로 접수하는 유형입니다.",
+        reasons: [
+          "스마트스토어는 <b>'비정상적이거나 허위로 작성된 리뷰로 의심되는 경우'</b> 사전 통보 없이 삭제·열람 제한할 수 있다고 안내합니다.",
+          "도움말 신고 항목에 '경쟁사·어뷰징' 전용 항목은 없어 '기타'에 정황을 구체적으로 적어야 합니다.",
+          "같은 문구·유사 별점이 짧은 기간에 몰린 패턴, 실제 구매·사용 여부, 작성 계정의 다른 리뷰 이력을 함께 제시할수록 검토 근거가 됩니다.",
+          "판매자 비방 의도가 뚜렷하면 권리보호센터 검토도 병행할 수 있습니다."
+        ],
+        routeExtra: ["판매자 비방 의도가 뚜렷해 명예훼손 소지가 있다면, 리뷰신고와 별도로 네이버 권리보호센터(right.naver.com) 게시중단 요청을 검토할 수 있습니다."],
+        evidenceExtra: [
+          "기간별 리뷰 수 비교(예: 최근 4주 같은 요일 평균 대비 문제 기간), 유사 문구 반복 목록, 작성 시각 분포를 표로 정리하세요.",
+          "주문·배송 상태와 리뷰 작성 시점이 맞지 않는 건(배송 전 리뷰 등)을 표시해 두세요.",
+          "같은 상품의 다른 판매자 페이지·리뷰 목록도 함께 캡처해 비교하세요."
+        ]
+      },
+      "simple": {
+        level: "low",
+        summary: "주관적 불만·별점만 낮은 리뷰는 스마트스토어 도움말이 '신고 어려운 리뷰'로 명시한 대표 유형입니다. 신고 기준은 '판매에 불리한가'가 아니라 '상품과 무관하거나 사람을 공격하는가'입니다.",
+        reasons: [
+          "도움말 '신고 어려운 리뷰': <b>주관적 불만 표현, 배송·서비스 등 컴플레인, 별점만 낮고 내용은 긍정인 경우</b>.",
+          "신고 기준은 리뷰가 판매에 불리한지가 아니라, 상품과 무관하거나 사람을 공격하는지입니다.",
+          "욕설·비방, 상품과 무관한 사진/이미지, 도배가 섞여 있으면 그 부분은 별도로 신고할 수 있습니다."
+        ],
+        routeExtra: [],
+        evidenceExtra: [
+          "비슷한 불만이 반복되는지 유형별로 묶어 보세요. 반복되는 지적은 상세페이지·상품 개선 신호입니다.",
+          "별점만 낮고 내용이 긍정적인 경우, 신고보다 감사 답글이나 상세페이지 안내로 대응하는 편이 안전합니다.",
+          "신고하지 않더라도 리뷰 원문과 작성일은 캡처해 두세요. 나중에 어뷰징 정황이 드러나면 증빙이 됩니다."
+        ]
+      },
+      "refund": {
+        level: "mid",
+        summary: "리뷰 내용이 주관적 불만·환불 요구에 머물면 신고는 어렵지만, '환불 없으면 악성 리뷰를 쓰겠다'는 협박·요구 과정은 증거로 남겨 별도 대응할 수 있습니다.",
+        reasons: [
+          "리뷰에 적힌 내용이 주관적 불만 표현·배송·서비스 컴플레인에 머물면 도움말상 '신고 어려운 리뷰'에 가깝습니다.",
+          "욕설·비방·허위사실·개인정보 노출이 섞여 있으면 그 부분은 신고 가능성이 올라갑니다.",
+          "환불을 조건으로 리뷰를 쓰겠다고 협박·요구한 대화(톡톡·메시지)는 캡처해 두고, 리뷰 신고와 별개로 스마트스토어센터·톡톡상담에 문의해 기록을 남기세요.",
+          "금전 요구가 반복·상습이면 법률 검토 영역입니다. 이 도구는 법률 자문이 아니므로 전문가 상담을 권합니다."
+        ],
+        routeExtra: ["환불 조건을 건 협박·요구 대화는 리뷰신고와 별개로 스마트스토어센터·톡톡상담에 문의해 접수 기록을 남겨두세요."],
+        evidenceExtra: [
+          "환불·교환 처리 기록(주문번호, 결제·환불 내역, 안내한 규정)을 시간순으로 정리하세요.",
+          "환불 조건을 걸고 협박·요구한 메시지의 일시와 아이디가 보이게 캡처하세요.",
+          "리뷰 원문과 작성 시점도 함께 캡처해 두고, 감정적 대응은 피하세요."
+        ]
+      }
+    },
+
+    coupang: {
+      "false": {
+        level: "mid",
+        summary: "쿠팡 판매자 도움말이 신고 대상으로 안내하는 '허위정보'에 해당하는지가 관건입니다. 반박 근거를 갖춘 경우에만 접수하세요.",
+        reasons: [
+          "쿠팡 판매자 도움말은 <b>비방, 욕설, 광고, 도배, 복사글, 허위정보, 개인정보, 저작권 불법 도용, 상업적 목적</b> 글을 상품 페이지 [신고하기]로 접수할 수 있다고 안내합니다.",
+          "신고 창 사유에 '허위' 항목은 따로 없어 '기타'를 고르고 어느 부분이 사실과 다른지 구체적으로 적어야 합니다.",
+          "허위 내용은 반박 근거를 모아 판매자 콜센터 또는 WING 온라인문의로도 문의하라고 안내합니다.",
+          "상품 품질에 대한 주관적 평가·불만이면 '주관적 의견'으로 처리되어 임의 삭제 제한 대상입니다."
+        ],
+        routeExtra: [],
+        evidenceExtra: [
+          "상품 상세·성분·인증·시험 자료, 주문·배송 기록, 문의 답변 캡처를 모으고 리뷰 문장별 반박 표를 만드세요.",
+          "같은 상품을 여러 판매자가 팔면 상품평이 한 페이지에 공유되므로, 해당 리뷰의 '판매자: …' 표시·옵션·작성 시점을 함께 캡처하세요.",
+          "허위 주장이 반복·확산되면 기간별 목록과 화면을 함께 정리해 온라인문의에 첨부하세요."
+        ]
+      },
+      "abuse": {
+        level: "high",
+        summary: "욕설·비방은 쿠팡 판매자 도움말이 신고 대상으로 안내하는 유형입니다. 다만 신고 창 사유 6개에 '욕설' 항목이 따로 없어 '기타'에 구체적으로 써야 합니다.",
+        reasons: [
+          "도움말 신고 대상: <b>비방, 욕설, 광고, 도배, 복사글, 허위정보, 개인정보, 저작권 불법 도용, 상업적 목적</b>.",
+          "실제 신고 창의 사유 6개(2026년 11월 화면 기준)에는 욕설·비방이 이름으로 없으므로, '기타'를 선택하고 문제 문장을 인용해 설명하는 방식이 실무적입니다.",
+          "판매자 개인·스토어를 향한 비방으로 명예훼손 소지가 있으면 플랫폼 신고와 별개로 법률 상담을 검토할 수 있습니다(법적 판단은 전문가 몫)."
+        ],
+        routeExtra: [],
+        evidenceExtra: [
+          "욕설 문장이 그대로 보이게 캡처하고 작성일·옵션·'판매자: …' 표시를 함께 남기세요.",
+          "작성자 식별 정보는 캡처 범위에만 두고, 작성자에게 직접 연락하지 마세요.",
+          "반복 도배라면 같은 문구의 게시 시각·빈도를 목록으로 정리하세요."
+        ]
+      },
+      "delivery": {
+        level: "mid",
+        summary: "쿠팡은 배송·포장·응대 평가를 상품평과 분리해 '판매자 리뷰'로 모읍니다. 상품평에 배송 불만만 적혀 있다면 '상품 리뷰가 아닌 판매자 리뷰 내용' 사유를 검토할 수 있습니다.",
+        reasons: [
+          "쿠팡 판매자 도움말은 배송·포장·응대에 대한 평가를 상품평과 별도의 <b>'판매자 리뷰'</b>로 운영한다고 안내합니다.",
+          "상품평 신고 창 사유 중 <b>'상품 리뷰가 아닌 판매자 리뷰 내용'</b>이 이 경우에 해당할 수 있습니다. 실제 비노출 여부는 쿠팡 검수 판단입니다.",
+          "쿠팡은 로켓배송 등 배송 주체가 다른 경우가 있어, 지연 원인이 어디인지는 주문·배송 기록으로 확인해야 합니다.",
+          "신고보다 배송 이력 확인·문의 응대·판매자 리뷰 관리가 우선일 수 있습니다."
+        ],
+        routeExtra: ["배송·포장·응대 평가인 '판매자 리뷰'는 상품평과 별도로 운영됩니다. 쿠팡 홈 마이샵 &gt; 만족도에서 확인하고, 블라인드 문의는 WING 온라인문의에 상품ID·평가작성일시·평가내용·신고사유를 적어 접수합니다."],
+        evidenceExtra: [
+          "주문번호·배송 이력·택배사 지연 공지·문의 응대 기록을 캡처하세요.",
+          "판매자 리뷰 만족도 화면과 해당 평가 원문을 함께 저장하세요.",
+          "이 자료는 신고용이라기보다 답변·CS 안내·온라인문의의 근거입니다."
+        ]
+      },
+      "rigging": {
+        level: "mid",
+        summary: "쿠팡 금지 행위 가이드라인은 실제 사용 경험 없이 경쟁자 평판을 손상시키려는 허위·악의적 상품평을 금지 행위로 규정합니다. 패턴 자료를 묶어 접수하세요.",
+        reasons: [
+          "쿠팡 마켓플레이스 금지 행위 가이드라인은 경쟁자 평판을 손상시키기 위해 <b>실제 상품 사용 경험에 기초하지 않은 허위·악의적 상품평</b> 게시를 금지 행위로 규정합니다.",
+          "판단의 축은 별점이 아니라 실제 사용 경험의 유무입니다. 같은 문구·유사 별점이 몰린 기간, 주문·배송 상태와의 불일치를 함께 제시하세요.",
+          "신고 창에는 어뷰징 전용 항목이 없으므로 '기타'에 정황을 적고, 필요하면 WING 온라인문의에 기간별 비교표를 첨부하세요.",
+          "같은 상품을 여러 판매자가 파는 경우 상품평이 한 페이지에 공유되므로, 리뷰의 '판매자: …' 표시와 옵션을 캡처해 두세요."
+        ],
+        routeExtra: [],
+        evidenceExtra: [
+          "최근 4주 같은 요일 평균 대비 문제 기간 리뷰 수 비교표, 유사 문구 목록, 작성 시각 분포를 만드세요.",
+          "배송 전·미구매 의심 정황(주문 시점과 리뷰 작성 시점 불일치 등)을 표시하세요.",
+          "같은 상품의 다른 판매자 상품평 목록과 화면을 함께 캡처해 비교하세요."
+        ]
+      },
+      "simple": {
+        level: "low",
+        summary: "쿠팡은 상품평을 구매 고객의 주관적 의견으로 보고, 부정적이라는 이유만으로 삭제(비노출)를 해 주지 않습니다.",
+        reasons: [
+          "쿠팡 판매자 도움말: 상품평은 고객 주관적 의견을 적는 곳이라 <b>부정적 글의 임의 삭제는 제한</b>됩니다.",
+          "실제 사용 경험에 기초하지 않았거나 상품 품질과 무관한 내용이 확인되면 [신고하기] 검토 대상이 될 수 있습니다.",
+          "별점만 낮고 내용이 없는 경우도 그 자체로는 신고 사유가 되기 어렵습니다."
+        ],
+        routeExtra: [],
+        evidenceExtra: [
+          "반복되는 불만 유형을 정리해 상세페이지·FAQ 보완에 쓰세요.",
+          "쿠팡 상품평에는 판매자 답글이 없으므로, 안내가 필요하면 상품문의 답변·상세 공지로 남기세요.",
+          "리뷰 원문·작성일·옵션은 캡처해 두세요. 나중에 어뷰징 정황이 확인되면 증빙이 됩니다."
+        ]
+      },
+      "refund": {
+        level: "mid",
+        summary: "쿠팡에서도 리뷰 자체가 주관적 불만이면 삭제는 어렵지만, 허위정보·욕설·협박 정황이 섞이면 신고·별도 대응 근거가 됩니다.",
+        reasons: [
+          "상품평이 주관적 불만에 머물면 쿠팡 판매자 도움말상 임의 삭제 제한 대상입니다.",
+          "허위정보·욕설·비방·상업적 목적 등이 섞여 있으면 상품 페이지 [신고하기] 접수 대상입니다.",
+          "환불을 조건으로 협박·요구한 메시지는 캡처해 두고, 허위 내용은 반박 근거를 모아 판매자 콜센터·WING 온라인문의로 문의하세요.",
+          "금전 요구가 반복·상습이면 법률 검토 영역입니다. 이 도구는 법률 자문이 아니므로 전문가 상담을 권합니다."
+        ],
+        routeExtra: ["환불 조건을 건 협박·요구 대화는 리뷰 신고와 별개로 판매자 콜센터·WING 온라인문의에 문의해 접수 기록을 남겨두세요."],
+        evidenceExtra: [
+          "주문·결제·환불 처리 기록과 안내한 환불 규정을 시간순으로 정리하세요.",
+          "협박·요구 메시지가 보이는 화면을 일시·아이디와 함께 캡처하세요.",
+          "리뷰 원문과 작성 시점을 함께 저장하고, 상품평에는 답글이 없으므로 반박은 온라인문의·상품문의 답변으로 남기세요."
+        ]
+      }
+    },
+
+    etc: {
+      "false": {
+        level: "mid",
+        summary: "허위사실은 대부분 오픈마켓에서 신고 사유로 다뤄지지만, '주관적 의견'과 구분되고 반박 근거가 있어야 검토로 이어집니다.",
+        reasons: [
+          "오픈마켓 상품평 운영정책은 대체로 <b>허위정보·비방·욕설·개인정보·광고·도배</b>를 게시 제한·블라인드 사유로 두고 있습니다.",
+          "허위사실은 플랫폼이 '주관적 불만'과 구분하므로, 반박 근거와 구체적 사유 기재가 접수의 핵심입니다.",
+          "판매자·스토어를 비방해 명예훼손 소지가 있으면 플랫폼 신고와 별도로 게시중단 요청 제도를 검토할 수 있습니다."
+        ],
+        routeExtra: ["명예훼손·개인정보 등 권리 침해는 플랫폼 신고와 별도로 정보통신망법 제44조의2에 따른 게시중단 요청 절차가 있습니다. 운영사 고객센터에 절차와 필요 서류를 확인하세요."],
+        evidenceExtra: [
+          "상품 상세·성분·인증·시험 자료와 리뷰 문장별 대조표를 만드세요.",
+          "주문·배송 기록과 문의 응대 내역을 시간순으로 정리하세요.",
+          "같은 허위 문구가 반복되면 전체 목록과 기간을 함께 캡처하세요."
+        ]
+      },
+      "abuse": {
+        level: "high",
+        summary: "욕설·비방·인신공격은 오픈마켓 상품평 운영정책이 공통적으로 게시 제한·블라인드 사유로 두는 유형입니다.",
+        reasons: [
+          "대부분 오픈마켓은 <b>욕설·비방·차별·인신공격</b> 표현을 게시 제한·블라인드 사유로 두고 있습니다.",
+          "판매자·직원을 향한 비방으로 명예훼손 소지가 있으면 플랫폼 신고와 별도로 게시중단 요청 제도를 검토할 수 있습니다.",
+          "불편 사실 서술과 욕설이 섞여 있으면 일부만 문제 삼아질 수 있습니다."
+        ],
+        routeExtra: ["명예훼손·개인정보 등 권리 침해는 플랫폼 신고와 별도로 정보통신망법 제44조의2에 따른 게시중단 요청 절차가 있습니다. 운영사 고객센터에 절차와 필요 서류를 확인하세요."],
+        evidenceExtra: [
+          "욕설·인신공격 문장이 그대로 보이게 캡처하고, 스토어·대표·직원을 특정해 비방하는지 확인하세요.",
+          "도배·반복 게시라면 게시 시각과 빈도를 목록으로 정리하세요.",
+          "작성자에게 직접 연락해 리뷰를 내려 달라고 요구하지 마세요."
+        ]
+      },
+      "delivery": {
+        level: "low",
+        summary: "배송·택배사 불만은 대부분 오픈마켓에서 '주관적 불만·서비스 컴플레인'으로 보아 신고가 어려운 유형입니다. 답글·CS 대응이 우선입니다.",
+        reasons: [
+          "오픈마켓은 대체로 배송·서비스 불만을 주관적 의견·컴플레인으로 보아 단순 신고로 가리지 않습니다.",
+          "리뷰에 욕설·비방·허위사실·개인정보 노출이 섞여 있으면 그 부분만 별도 신고 사유가 될 수 있습니다.",
+          "배송 지연·파손은 송장 이력 확인과 고객 안내로 푸는 것이 정석입니다."
+        ],
+        routeExtra: [],
+        evidenceExtra: [
+          "송장·배송 이력과 택배사 지연 공지·사고 접수 내역을 캡처하세요.",
+          "문의 응대 기록을 시간순으로 정리하세요.",
+          "이 자료는 신고용이라기보다 답글·CS 안내의 근거입니다."
+        ]
+      },
+      "rigging": {
+        level: "mid",
+        summary: "단건 리뷰만으로는 판단이 어려워, 반복 패턴·주문 이력 같은 정황 자료를 묶어 사유와 함께 접수하는 유형입니다.",
+        reasons: [
+          "오픈마켓 상품평 운영정책은 대체로 실제 사용 경험에 기초하지 않은 허위·악의적 후기, 반복·상업적 게시를 제한합니다.",
+          "전용 신고 항목이 없는 경우가 많아 '기타' 또는 1:1 문의에 정황을 구체적으로 적어야 합니다.",
+          "반복 문구·짧은 기간에 몰린 별점·주문 이력과의 불일치를 함께 제시할수록 검토 근거가 됩니다."
+        ],
+        routeExtra: [],
+        evidenceExtra: [
+          "기간별 리뷰 수 비교표, 유사 문구 목록, 작성 시각 분포를 정리하세요.",
+          "주문·배송 상태와 리뷰 작성 시점이 맞지 않는 건을 표시하세요.",
+          "같은 상품의 다른 판매자 리뷰 목록도 함께 캡처하세요."
+        ]
+      },
+      "simple": {
+        level: "low",
+        summary: "주관적 불만·별점만 낮은 리뷰는 오픈마켓에서 대체로 신고가 어려운 유형입니다. 신고 기준은 '판매에 불리한가'가 아니라 '상품과 무관하거나 사람을 공격하는가'입니다.",
+        reasons: [
+          "오픈마켓은 대체로 주관적 불만 표현, 별점만 낮은 리뷰를 신고·블라인드 대상으로 보지 않습니다.",
+          "욕설·비방, 상품과 무관한 사진, 도배·광고가 섞여 있으면 그 부분은 신고할 수 있습니다.",
+          "반복되는 불만은 상세페이지·상품 개선 신호로 다루는 편이 안전합니다."
+        ],
+        routeExtra: [],
+        evidenceExtra: [
+          "비슷한 불만을 유형별로 묶어 상세페이지·상품 개선에 쓰세요.",
+          "욕설·비방·무관한 사진처럼 별도 신고 사유가 있는 부분만 골라 캡처하세요.",
+          "리뷰 원문과 작성일을 저장해 두세요."
+        ]
+      },
+      "refund": {
+        level: "mid",
+        summary: "리뷰 자체가 주관적 불만이면 신고는 어렵지만, '환불 없으면 악성 리뷰를 쓰겠다'는 협박·요구 과정은 증거로 남겨 별도 대응할 수 있습니다.",
+        reasons: [
+          "리뷰 내용이 주관적 불만·환불 요구에 머물면 대체로 신고가 어렵습니다.",
+          "허위사실·욕설·비방·개인정보 노출이 섞여 있으면 그 부분은 신고 사유가 될 수 있습니다.",
+          "환불을 조건으로 협박·요구한 대화는 캡처해 플랫폼 고객센터·1:1 문의에 기록을 남기세요.",
+          "금전 요구가 반복·상습이면 법률 검토 영역입니다. 이 도구는 법률 자문이 아니므로 전문가 상담을 권합니다."
+        ],
+        routeExtra: ["환불 조건을 건 협박·요구 대화는 리뷰 신고와 별개로 플랫폼 판매자 고객센터·1:1 문의에 접수해 기록을 남겨두세요."],
+        evidenceExtra: [
+          "주문·결제·환불 처리 기록과 안내한 환불 규정을 시간순으로 정리하세요.",
+          "협박·요구 메시지의 일시·아이디가 보이게 캡처하세요.",
+          "리뷰 원문과 작성 시점을 함께 저장하고 감정적 대응은 피하세요."
+        ]
+      }
+    }
+  };
+
+  // ── 방어 답글 2안 ──
+  var REPLIES = {
+    "false": {
+      name: "허위사실 유포",
+      a: "안녕하세요, 저희 스토어입니다. 저희 상품을 찾아주셔서 감사합니다. 이용 중 불편을 겪으셨다니 정말 죄송합니다.\n\n다만 리뷰에 적어주신 내용 중 실제 상품 정보와 다른 부분이 있어, 다른 손님들이 오해하지 않도록 정확한 정보를 함께 안내드립니다. 저희 상품은 안내드린 구성과 사양 그대로 판매하고 있으며, 해당 내용은 상세페이지와 제조사 안내에서도 확인하실 수 있습니다.[[SIT]]\n\n확인 과정에서 안내가 부족했던 점이 있었다면 너무 아깝습니다. 주문번호와 함께 문의로 알려주시면 담당자가 직접 확인해 정확히 안내드리겠습니다. 다시 한번 불편을 드려 죄송합니다.",
+      b: "안녕하세요, 저희 스토어입니다.\n\n작성하신 리뷰 내용 중 사실과 다른 부분이 있어 정확히 바로잡아 안내드립니다. 저희 상품은 [실제 사실로 바꿔 적어주세요: 예) 성분표·인증 정보·사양]대로 판매하고 있으며, 이를 뒷받침하는 자료도 갖추고 있습니다. 근거 없이 단정된 표현은 다른 손님께 오해를 줄 수 있어, 플랫폼 리뷰 신고 절차를 검토하고 있다는 점 양해 부탁드립니다.[[SIT]]\n\n실제 이용 중 불편이 있으셨다면 그 부분은 별개로 확인해 해결해 드리겠습니다. 주문번호와 구체적인 상황을 문의로 남겨주세요."
+    },
+    "abuse": {
+      name: "욕설·인격모독",
+      a: "안녕하세요, 저희 스토어입니다. 먼저 이용에 불편을 겪으셨다면 진심으로 사과드립니다.\n\n표현이 거칠게 남겨졌지만, 남겨주신 핵심은 상품 이용 중 불편하셨던 점으로 이해했습니다. 저희는 그 부분을 가볍게 넘기지 않고 확인해 개선하겠습니다.[[SIT]]\n\n주문번호와 불편했던 부분을 문의로 알려주시면, 교환·환불 등 가능한 방법을 정해진 절차대로 안내드리겠습니다. 솔직한 의견 남겨주셔서 감사합니다.",
+      b: "안녕하세요, 저희 스토어입니다.\n\n리뷰에 포함된 욕설과 인신공격성 표현은 상품 후기 범위를 넘어선 것으로 판단되어, 플랫폼 리뷰 정책에 따른 신고 절차를 진행할 수밖에 없다는 점 양해 부탁드립니다.\n\n다만 실제 이용 중 불편이 있으셨다면 그 부분은 별개로 확인해 해결해 드리겠습니다. 주문번호와 불편 사항을 문의로 남겨주시면 담당자가 확인해 안내드리겠습니다.[[SIT]]"
+    },
+    "delivery": {
+      name: "배송·택배사 과실 전가",
+      a: "안녕하세요, 저희 스토어입니다. 상품을 기다리시는데 배송이 지연되어 답답하셨을 텐데, 먼저 사과드립니다.\n\n주문하신 상품은 확인 결과 정상 출고되었고, 이동 구간에서 택배사 사정으로 지연이 발생한 것으로 보입니다. 저희도 택배사에 지연 건을 접수해 확인하고 있습니다.[[SIT]]\n\n받아보신 상품에 문제가 있거나 아직 수령하지 못하셨다면 주문번호와 함께 문의로 알려주세요. 가능한 해결 방법을 빠르게 안내드리겠습니다. 불편을 드려 죄송합니다.",
+      b: "안녕하세요, 저희 스토어입니다.\n\n배송 경과를 주문 기록과 택배사 이력으로 확인해 안내드립니다. 해당 주문은 [출고일: OO월 OO일] 정상 출고되었고, 이후 배송 구간에서 택배사 사정으로 지연된 것으로 확인됩니다. 저희는 출고 이후의 배송 사고에 대해서도 고객님께 불편이 남지 않도록 택배사에 계속 확인하고 있습니다.[[SIT]]\n\n상품 자체에 하자가 있거나 수령하지 못하신 경우라면 주문번호와 함께 문의로 알려주세요. 확인 후 교환·환불 등 정해진 절차대로 처리해 드리겠습니다."
+    },
+    "rigging": {
+      name: "경쟁사 의심·어뷰징",
+      a: "안녕하세요, 저희 스토어입니다. 남겨주신 리뷰를 확인했습니다.\n\n혹시 저희 상품을 이용하시면서 안내와 다른 점이 있으셨다면, 어떤 부분이었는지 자세히 듣고 싶습니다. 작성해주신 내용만으로는 구체적인 상황을 확인하기 어려워, 우선 불편하셨을 부분을 정중히 여쭙고 싶습니다.[[SIT]]\n\n주문번호와 함께 문의로 불편 사항을 알려주시면 담당자가 직접 확인해 성실히 안내드리겠습니다. 저희 상품에 관심 가져주셔서 감사합니다.",
+      b: "안녕하세요, 저희 스토어입니다.\n\n남겨주신 리뷰에 대해 주문 기록을 확인한 결과, 해당 작성 시점에 저희 스토어의 주문 내역이 확인되지 않았습니다. 실제로 상품을 구매·사용하신 뒤 남기신 후기인지 확인이 필요한 상황입니다.\n\n저희는 실제 사용 경험에 기반하지 않은 반복·악의적 후기에 대해 플랫폼 신고 절차를 진행하고 있습니다. 혹시 실제 구매 고객이신데 확인이 누락된 것이라면, 주문번호를 문의로 남겨주시면 바로 다시 확인해 안내드리겠습니다.[[SIT]]"
+    },
+    "simple": {
+      name: "단순 불만·별점 테러",
+      a: "안녕하세요, 저희 스토어입니다. 상품이 기대에 못 미치셨다니 정말 아쉽습니다.\n\n솔직한 별점과 후기 남겨주셔서 감사합니다. 남겨주신 의견은 상품과 상세페이지를 다듬는 데 참고하겠습니다.[[SIT]]\n\n어떤 부분이 가장 아쉬우셨는지 구체적으로 알려주시면, 다음 주문이나 다른 손님께 더 나은 상품으로 보답할 수 있도록 개선하겠습니다. 문의로 편하게 남겨주세요.",
+      b: "안녕하세요, 저희 스토어입니다. 후기 남겨주셔서 감사합니다.\n\n다만 남겨주신 내용이 짧아 어떤 부분을 개선해야 할지 파악하기 어렵습니다. 저희는 별점만으로는 원인을 알 수 없어, 불편하셨던 점을 구체적으로 확인하고 싶습니다.[[SIT]]\n\n어떤 점이 아쉬우셨는지 주문번호와 함께 문의로 알려주시면, 확인 후 개선하거나 교환·환불 등 가능한 방법을 안내드리겠습니다."
+    },
+    "refund": {
+      name: "환불 협박성 리뷰",
+      a: "안녕하세요, 저희 스토어입니다. 이용에 불편을 드려 죄송합니다.\n\n환불·교환은 플랫폼이 정한 절차에 따라 처리하고 있습니다. 리뷰에 남겨주신 내용만으로는 구체적인 사정을 알기 어려워, 우선 주문 내역을 확인해 정확히 안내드리고 싶습니다.[[SIT]]\n\n주문번호와 환불·교환을 원하시는 사유를 문의로 남겨주시면, 담당자가 확인 후 가능한 방법과 절차를 차근차근 안내드리겠습니다. 불편을 덜어드릴 수 있도록 최선을 다하겠습니다.",
+      b: "안녕하세요, 저희 스토어입니다.\n\n환불 요청은 정해진 절차에 따라 성실히 처리해 드리겠습니다. 다만 리뷰에 사실과 다른 내용이나 조건을 걸고 특정 요구를 하시는 부분은 별도로 확인이 필요해, 관련 대화 내용과 주문 기록을 정리해 두고 있습니다.\n\n환불·교환을 원하시면 주문번호와 사유를 문의로 남겨주세요. 절차대로 확인해 안내드리겠습니다.[[SIT]]"
+    }
+  };
+
+  var LEVEL = {
+    high: { text: "높음", cls: "lv-high", note: "신고 기준에 비교적 가깝지만, 최종 비노출 여부는 플랫폼 검수 결과에 따라 달라집니다. 판매자가 리뷰를 직접 삭제할 수는 없습니다." },
+    mid:  { text: "보통", cls: "lv-mid",  note: "사유 기재와 증빙 자료에 따라 결과가 갈리는 유형입니다. 신고와 함께 답글·CS 대응을 병행하세요." },
+    low:  { text: "낮음", cls: "lv-low",  note: "신고만으로 비노출되기 어려운 유형입니다. 감정적 대응보다 답글과 상품·안내 개선으로 대응하는 편이 안전합니다." }
+  };
+
+  // ── 입력 UI ──
+  document.querySelectorAll(".seg button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.platform = btn.getAttribute("data-platform");
+      document.querySelectorAll(".seg button").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+    });
+  });
+  document.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.type = btn.getAttribute("data-type");
+      document.querySelectorAll(".opt").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      $("err").classList.remove("show");
+    });
+  });
+  $("situation").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); run(); }
+  });
+  $("run").addEventListener("click", run);
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function situationExtras(sit, platform){
+    var out = [];
+    if(!sit) return out;
+    if(/(전화번호|휴대폰|핸드폰|연락처|주소|실명|계좌|개인정보|이메일|메일)/.test(sit)){
+      if(platform === "coupang"){
+        out.push("개인정보 노출은 쿠팡 상품평 신고 창에 <b>'개인정보 누출 위험'</b> 사유가 따로 있습니다. 해당 부분이 보이는 화면을 캡처해 그 사유로 접수하세요.");
+      } else if(platform === "smartstore"){
+        out.push("개인정보(연락처·주소·실명 등)가 보인다면 '기타' 사유에 그 부분을 명시하세요. 첨부 이미지에만 문제가 있으면 스마트스토어는 이미지만 비노출될 수 있습니다.");
+      } else {
+        out.push("개인정보 노출은 플랫폼 상품평 운영정책상 게시 제한 사유인 경우가 많습니다. 신고 사유와 화면 캡처에 그 부분을 명시하세요.");
+      }
+    }
+    if(/(사진|이미지|캡처|영상|동영상)/.test(sit)){
+      if(platform === "smartstore"){
+        out.push("첨부 사진·영상이 상품과 무관하거나 캡처·반복 이미지라면 <b>'상품과 무관한 사진/이미지 첨부'</b> 사유에 해당할 수 있습니다.");
+      } else {
+        out.push("첨부 사진·영상이 상품과 무관하거나 캡처·반복 이미지라면 신고 사유와 함께 그 이미지를 원본 화면째 저장하세요.");
+      }
+    }
+    if(/(주문|송장|배송완료|수령|결제)/.test(sit)){
+      out.push("주문번호·송장·배송완료 기록을 대조해 리뷰 작성 시점과 실제 수령 시점을 표로 정리해 두면 허위·어뷰징 소명에 힘이 됩니다.");
+    }
+    return out;
+  }
+
+  function buildReply(raw, sit){
+    if(sit){
+      var line = "\n\n'" + sit + "'에 대해서도 주문 내역을 함께 확인해 안내드리겠습니다.";
+      return raw.replace("[[SIT]]", function(){ return line; });
+    }
+    return raw.replace("[[SIT]]", "");
+  }
+
+  function run(){
+    if(!state.type){
+      $("err").classList.add("show");
+      $("s2").scrollIntoView({behavior:"smooth", block:"start"});
+      return;
+    }
+    var p = PLATFORM[state.platform];
+    var d = DIAG[state.platform][state.type];
+    var r = REPLIES[state.type];
+    var lv = LEVEL[d.level];
+    var sit = $("situation").value.trim().slice(0, 60);
+
+    // 결과 상단
+    $("resCase").textContent = p.name + " · " + r.name;
+    $("levelBadge").className = "level-badge " + lv.cls;
+    $("levelText").textContent = lv.text;
+    $("meter").className = "meter " + lv.cls;
+    $("diagSummary").innerHTML = d.summary;
+
+    // 왜 이렇게 나왔나
+    $("reasons").innerHTML = d.reasons.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+
+    // 추가 사유
+    var extras = situationExtras(sit, state.platform);
+    if(extras.length){
+      $("extraList").innerHTML = extras.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+      $("extraBox").hidden = false;
+    } else {
+      $("extraBox").hidden = true;
+    }
+
+    // 공식 신고 경로
+    var route = p.route.concat(d.routeExtra || []);
+    $("route").innerHTML = route.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+
+    // 증빙 팁
+    var ev = d.evidenceExtra.concat(p.baseEvidence);
+    $("evidence").innerHTML = ev.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+
+    $("diagNote").innerHTML = "※ " + lv.note + " 이 도구는 공식 안내를 풀어 쓴 참고 자료이며 법률 자문이 아닙니다.";
+
+    // 답글
+    var notice = $("replyNotice");
+    notice.className = "reply-notice " + p.replyTone;
+    notice.innerHTML = p.replyNotice;
+    $("replyA").textContent = buildReply(r.a, sit);
+    $("replyB").textContent = buildReply(r.b, sit);
+
+    // 복사 버튼 상태 초기화
+    document.querySelectorAll(".copy").forEach(function(b){
+      b.classList.remove("done");
+      b.textContent = "복사";
+    });
+
+    $("result").hidden = false;
+    $("result").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  // ── 1클릭 복사 ──
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error("copy failed"));
+      }catch(err){ reject(err); }
+    });
+  }
+
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var target = $(btn.getAttribute("data-target"));
+      if(!target) return;
+      var text = target.textContent;
+      copyText(text).then(function(){
+        btn.classList.add("done");
+        btn.textContent = "복사됨 ✓";
+        setTimeout(function(){ btn.classList.remove("done"); btn.textContent = "복사"; }, 1800);
+      }).catch(function(){
+        // 최후 수단: 텍스트 선택
+        var range = document.createRange();
+        range.selectNodeContents(target);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = "선택됨 — Ctrl+C";
+        setTimeout(function(){ btn.textContent = "복사"; }, 2200);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
